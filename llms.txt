@@ -1,62 +1,57 @@
-# Manualidades RizArte — Manualidades hechas con el corazón
+# fuzzy - Manualidades con chenilla
 
-> Sitio web estático de venta de manualidades artesanales hechas a mano por un
-> grupo de artesanos mayores en Santiago de Cuba, como pasatiempo convertido en
-> emprendimiento local. Pieza por pieza, con materiales reciclables y naturales.
+> Sitio web estatico de venta de manualidades artesanales hechas a mano en Santiago de Cuba, como pasatiempo convertido en emprendimiento local. Pieza por pieza, con materiales reciclables y naturales.
 
-RizArte ("Riz" + "Arte") es un emprendimiento cubano de manualidades. Cada pieza
-es confeccionada manualmente por personas mayores que encontraron en la
-artesanía una forma de compartir lo que saben. No es una fábrica: es un taller
+fuzzy es un emprendimiento cubano de manualidades. Cada pieza
+es confeccionada manualmente encontrando en la artesanía una forma de compartir lo que saben. No es una fábrica: es un taller
 de amigos. El sitio es 100% estático (HTML + CSS + JS puro, sin frameworks ni
 backend), publicable en GitHub Pages e instalable como PWA.
 
 ## Público y propuesta
 
-- **Quién hace las piezas:** un grupo de artesanos mayores; cada uno aporta una
-  especialidad (tejido/ganchillo, resina y mostacilla, flores de tela, velas y
-  jabones naturales, madera y pintura, decoración).
-- **Público objetivo:** adultos de 20 a 60 años que buscan regalos hechos a mano,
-  decoración o piezas personalizadas con valor humano.
-- **Materiales:** reciclables o naturales; nada industrial.
+- **Quién hace las piezas:** un grupo local; el cual realiza las manualidades con chenilla, demostrando creatividad y exigencia.
+- **Público objetivo:** todas las edades o sexos que buscan regalos hechos a mano, decoración o piezas personalizadas con valor humano.
+- **Materiales:** chenillas y materiales reciclables o naturales; nada industrial.
 - **Cada pieza es única** — ninguna mano repite exactamente el mismo gesto.
 - **Pedidos personalizados:** si el cliente tiene una idea, se intenta.
+- **Productos:** llaveros, lamparitas, flores artesanales sueltas y con base, lamparitas con soporte, colgantes, marcos de fotos, porta-retratos. Productos unisex.
 
 ## Páginas principales
 
-- `/` (index.html) → portada: hero, manifiesto del taller, 5 productos
-  destacados en tarjetas, catálogo a pedido (12 piezas), sección de artesanos,
-  pasos para pedir, contacto y ubicación.
-- `/articulos.html` → catálogo completo de productos.
+- `/` (index.html) → portada: carrusel, manifiesto del taller, 5 productos
+  destacados en tarjetas, catálogo completo (8 piezas), pasos para pedir,
+  sección de artesanos y contacto rápido.
+- `/articulos.html` → lista completa de productos. Foto a la izquierda,
+  detalles de la descripción a la derecha.
 - `/acerca.html` → presentación del emprendimiento.
 - `/contacto.html` → formulario y datos de contacto.
 - `/productos/producto-01.html` … `/productos/producto-08.html` → una página por
-  producto (8 publicadas), con foto, descripción, precio y botones de contacto.
-  Los items 09–12 del catálogo a pedido aún no tienen página propia.
+  producto (8 publicadas), con galería de fotos destacadas, descripciones,
+  tabla de características, materiales y botones de contacto.
 
-## Productos destacados (con página propia, 5)
+## Productos (8, ampliable)
 
 | #  | Nombre | Ruta |
 |----|--------|------|
-| 01 | Llaveros | ./productos/producto-01.html |
+| 01 | Llaveros de chenilla | ./productos/producto-01.html |
 | 02 | Lamparitas | ./productos/producto-02.html |
 | 03 | Flores artesanales sueltas | ./productos/producto-03.html |
 | 04 | Flores artesanales con base | ./productos/producto-04.html |
 | 05 | Lamparitas con soporte | ./productos/producto-05.html |
+| 06 | Colgantes decorativos | ./productos/producto-06.html |
+| 07 | Marco de fotos decorado | ./productos/producto-07.html |
+| 08 | Porta-retratos | ./productos/producto-08.html |
 
-## Catálogo a pedido (12)
+Los productos 01–05 están marcados como destacados en la portada.
 
-01. Aretes coloridos
-02. Bolsos tejidos en ganchillo
-03. Llaveros de resina con flores
-04. Marco de fotos decorado
-05. Pulseras de macramé
-06. Cuadros pintados a mano
-07. Velas aromáticas artesanales
-08. Cajas decorativas pintadas
-09. Tazas personalizadas
-10. Coronas decorativas de tela
-11. Carteles de madera grabados
-12. Jabones artesanales naturales
+## Cómo añadir más productos en el futuro
+
+1. Crea las imágenes del producto en `imagenes/productos/` (4 fotos: principal + 3 miniaturas).
+2. Duplica una página existente en `productos/producto-08.html` como `producto-09.html`.
+3. Actualiza el título, descripciones, tabla y rutas de imágenes.
+4. Añade el producto en `articulos.html` (una fila `articulo-fila`).
+5. Añade una tarjeta en el catálogo de `index.html`.
+6. Añade la URL en `sitemap.xml` y en el `APP_SHELL` de `service-worker.js`.
 
 ## Precios
 
@@ -66,45 +61,71 @@ productos usa `price: 0` con `priceCurrency: CUP` solo como marcador schema.org.
 
 ## Contacto del negocio
 
-- WhatsApp: (+53) 51XX-XXXX (placeholder; el usuario pondrá el real)
-- Correo: sosasoftcuba@gmail.com
-- Telegram: @RizArte
+- WhatsApp: consultar por producto
+- Telegram: @fuzzy
 - Redes: Facebook, Instagram, Telegram, YouTube, Snapchat
 - Ubicación: Reparto Sueño, Santiago de Cuba, Cuba
-- Soporte técnico: Grupo Sosa·Soft·Cuba (sosasoftcuba@gmail.com)
+- Soporte técnico: Grupo Sosa·Soft·Cuba (https://sosasoftcuba.github.io)
 
 ## Estructura de carpetas
 
-- `/index.html` (portada)
-- `/articulos.html`, `/acerca.html`, `/contacto.html`
-- `/productos/producto-0N.html` (N = 1 … 8, páginas publicadas)
-- `/imagenes/productos/` (fotos de productos)
-- `/imagenes/iconos/` (logos, banner, iconos SVG de redes, previa para redes)
-- `/imagenes/video/manualidades.mp4` (video corto)
-- `/manifest.webmanifest` (PWA)
-- `/service-worker.js` (offline)
-- `/robots.txt`, `/sitemap.xml`, `/llms.txt` (este archivo)
+```
+fuzzy/
+ +-- index.html             -> Portada (patron de diseno)
+ +-- articulos.html         -> Lista de productos (foto izq, detalles der)
+ +-- acerca.html            -> Acerca de fuzzy
+ +-- contacto.html          -> Formulario de contacto
+ +-- manifest.webmanifest   -> Configuracion PWA
+ +-- service-worker.js      -> Cache offline (PWA)
+ +-- robots.txt
+ +-- sitemap.xml
+ +-- llms.txt               -> Resumen del sitio para IAs
+ +-- README.txt
+ +-- css/
+ |   +-- estilo.css         -> Estilos compartidos por todas las paginas
+ +-- js/
+ |   +-- carrusel.js        -> Rota el banner cada 10 segundos
+ |   +-- fecha.js           -> Reloj en vivo (zona Caracas)
+ |   +-- navegacion.js      -> Menu movil + resaltado de pagina activa
+ |   +-- galeria.js         -> Cambia foto principal al pulsar miniaturas
+ |   +-- register-sw.js     -> Registra el service worker (PWA)
+ +-- productos/
+ |   +-- producto-01.html ... producto-08.html  (8 paginas)
+ +-- imagenes/
+     +-- productos/          -> Ilustraciones SVG de los productos
+     +-- gif/                -> 5 slides del carrusel
+     +-- iconos/             -> logo.svg, logos PNG, iconos de redes, previa
+```
 
-## Notas técnicas
+## Compatibilidad
 
-- Stack: HTML5 + CSS3 + JavaScript vanilla, sin frameworks ni build. 100% estático.
-- Publicado en GitHub Pages: https://sosasoftcuba.github.io/rizarte/
-- Instalable como PWA (manifest.webmanifest + service-worker.js); botón flotante
-  "Instalar app" que aparece solo si el navegador soporta `beforeinstallprompt`.
-- El Service Worker precarga el app shell (stale-while-revalidate) y excluye de
-  caché el video MP4, el iframe de Google Maps y los enlaces externos.
-- Idioma: español (es-ES / es-CU). El reloj de la barra superior usa la zona
-  horaria America/Caracas (Cuba no ajustó la hora este año).
-- Responsive mobile-first, sin anchos fijos; prioriza Android 8 (Samsung) y
-  Firefox 115 (Windows 7).
-- Datos estructurados (JSON-LD): `Store`/`LocalBusiness`, `WebSite`, `ItemList`
-  (catálogo) y `BreadcrumbList`.
-- Vista previa para redes sociales: `imagenes/iconos/previa_rizarte.png` (1200x630).
+- Navegador objetivo: Firefox 115 sobre Windows 7.
+- Móvil objetivo: Samsung con Android 8.
+- Todo el HTML/CSS/JS usa sintaxis compatible con esos navegadores.
+- El sitio funciona offline una vez que el service worker cachea los archivos.
 
-## SEO
+## Zona horaria del reloj
 
-- Canonical: https://sosasoftcuba.github.io/rizarte/
-- robots.txt: Allow / + puntero al sitemap.
-- sitemap.xml: portada, catálogo, acerca, contacto y 5 páginas de producto.
-- Open Graph + Twitter Cards configurados.
-- `rel="llms-txt"` apunta a este archivo (estándar llmstxt.org).
+El reloj de la cabecera usa `Intl.DateTimeFormat` con `timeZone: America/Caracas`.
+No necesita internet: lo calcula el navegador a partir de la hora del sistema.
+
+## Cómo probarlo en local
+
+**Opción A) La más fácil:**
+1. Descomprime el ZIP.
+2. Entra a la carpeta `fuzzy/`.
+3. Doble clic en `index.html`.
+
+**Opción B) Con servidor local (necesario para PWA y service worker):**
+```
+cd fuzzy
+python -m http.server 8000
+```
+Luego abre `http://localhost:8000/` en el navegador.
+
+## Publicación en GitHub Pages
+
+1. Sube el contenido de la carpeta `fuzzy/` al repositorio `sosasoftcuba.github.io`
+   en la rama `main` (o en una carpeta `fuzzy/` dentro del repo).
+2. Activa GitHub Pages en Settings → Pages.
+3. El sitio estará en: https://sosasoftcuba.github.io/fuzzy/

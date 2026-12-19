@@ -1,153 +1,134 @@
 ============================================================
- RizArte - Sitio web de manualidades (negocio ficticio)
- Proyecto para clase de diseno
+ fuzzy - Sitio web de manualidades (con chenilla)
 ============================================================
 
-Hola Yaritza! Aqui tienes el sitio completo dentro de la carpeta
-RizArte/. Todo es estatico (HTML + CSS + JS) y se abre con solo
+Aquí tienes el sitio completo dentro de la carpeta
+fuzzy/. Todo es estático (HTML + CSS + JS) y se abre con solo
 doble-clic en index.html, sin instalar nada.
 
 ------------------------------------------------------------
- COMO PROBARLO EN LOCAL
+ CÓMO PROBARLO EN LOCAL
 ------------------------------------------------------------
 
-Opcion A) La mas facil:
+Opción A) La más fácil:
    1. Descomprime el ZIP.
-   2. Entra a la carpeta RizArte/.
+   2. Entra a la carpeta fuzzy/.
    3. Doble clic en index.html -> se abre en tu navegador
       (recomendado Firefox 115 de Windows 7).
 
-Opcion B) Si quieres probarlo como si estuviera online
+Opción B) Si quieres probarlo como si estuviera online
    (necesario para que funcione el service worker / PWA,
     y para ver el reloj en zona horaria Caracas):
-   Abre una terminal dentro de la carpeta RizArte/ y usa:
+   Abre una terminal dentro de la carpeta fuzzy/ y usa:
 
      python -m http.server 8000
 
    Luego abre en el navegador: http://localhost:8000/
 
-   Con este metodo podras instalar el sitio como app en Android
-   (boton "Anadir a pantalla de inicio" en Chrome/Firefox movil).
+   Con este método podrás instalar el sitio como app en Android
+   (botón "Añadir a pantalla de inicio" en Chrome/Firefox móvil).
 
 ------------------------------------------------------------
  ESTRUCTURA DE CARPETAS
 ------------------------------------------------------------
-RizArte/
- +-- index.html             -> Pagina de inicio (12 productos)
+fuzzy/
+ +-- index.html             -> Página de inicio (patrón de diseño)
+ +-- articulos.html         -> Lista de productos (foto izq, detalles der)
+ +-- acerca.html            -> Acerca de fuzzy
  +-- contacto.html          -> Formulario de contacto
- +-- acerca.html            -> Acerca de RizArte
- +-- manifest.webmanifest    -> Configuracion PWA (instalar en Android)
+ +-- manifest.webmanifest    -> Configuración PWA
  +-- service-worker.js      -> Cache offline (PWA)
+ +-- robots.txt
+ +-- sitemap.xml
  +-- llms.txt                -> Resumen del sitio para IAs
  +-- README.txt              -> Este archivo
  +-- css/
- |   +-- estilo.css          -> Estilos del sitio
- |   +-- fonts/              -> Fuentes Nunito y Quicksand (woff2)
+ |   +-- estilo.css          -> Estilos del sitio (sistema de diseño)
  +-- js/
  |   +-- carrusel.js         -> Cambia el banner cada 10 segundos
  |   +-- fecha.js            -> Reloj en vivo (zona Caracas)
- |   +-- navegacion.js       -> Menu movil + resaltado de pagina
+ |   +-- navegacion.js       -> Menú móvil + resaltado de página activa
+ |   +-- galeria.js          -> Cambia foto principal al pulsar miniaturas
  |   +-- register-sw.js      -> Registra el service worker (PWA)
  +-- productos/
- |   +-- producto-01.html ... producto-12.html  (12 paginas)
+ |   +-- producto-01.html ... producto-08.html  (8 páginas)
  +-- imagenes/
-     +-- productos/          -> 12 fotos ficticias (CAMBIALAS luego)
-     +-- gif/                -> 5 slides del carrusel (CAMBIALAS)
-     +-- video/              -> manualidades.mp4 (15 seg.)
-     +-- iconos/             -> logo.svg, banner.svg, iconos de redes
-
-Nota: la carpeta se llama "imágenes" con tilde, tal como pide
-la maqueta. Si tu GitHub Pages la muestra raro, renombrala a
-"imagenes" (sin tilde) y actualiza las rutas en los HTML.
+     +-- productos/          -> Ilustraciones SVG de los 8 productos
+     +-- gif/                -> 5 slides del carrusel
+     +-- iconos/             -> logo.svg, logos PNG, iconos de redes, previa
 
 ------------------------------------------------------------
- QUE TIENES QUE PERSONALIZAR
+ DISEÑO: INDEX COMO PATRÓN
 ------------------------------------------------------------
-1. TELEFONO DE WHATSAPP
-   Aparece como (+53) 51XX-XXXX en TODO el sitio (barra superior,
-   panel lateral, footer y paginas de producto). Cuando tengas
-   el numero real, busca y reemplaza "51XX-XXXX" por tu numero
-   en todos los .html, y tambien "5351XXXXXXX" en los enlaces
-   wa.me/ que aparecen en los href.
+El index.html es la página patrón. Todas las demás páginas
+(articulos, producto, acerca, contacto) reutilizan la misma
+cabecera, el mismo pie de página y el mismo sistema de estilos
+(css/estilo.css).
 
-2. FOTOS DE LOS PRODUCTOS
-   Las 12 imagenes de imagenes/productos/producto-01.jpg ...
-   producto-12.jpg son fotos de ejemplo (placeholder) de internet.
-   Sustituye cada una con la foto REAL de tu producto, conservando
-   el mismo nombre de archivo para no tener que tocar el HTML.
+- Cabecera: logo fuzzy + navegación + reloj Caracas.
+- Pie: redes sociales, navegación, contacto, copyright.
+- Botón flotante "Instalar app" (aparece si el navegador lo soporta).
 
-3. NOMBRES Y PRECIOS DE LOS PRODUCTOS
-   En index.html y en cada productos/producto-XX.html cambie el
-   nombre, la descripcion y el precio por los reales de tu
-   negocio.
+------------------------------------------------------------
+ PÁGINA ARTÍCULOS
+------------------------------------------------------------
+articulos.html muestra la lista completa de los 8 productos.
+Cada producto se presenta como una fila horizontal:
+  - Foto a la izquierda (280px).
+  - Detalles a la derecha: categoría, título, descripción,
+    lista de características y botones de acción.
+En móvil, la fila se apila verticalmente (foto arriba, detalles abajo).
 
-4. ETIQUETAS DE OFERTA / AGOTADO
-   En cada pagina de producto hay dos etiquetas: "En Oferta" y
-   "Agotado". Solo una se muestra activa. Para cambiarlo, abre
-   el HTML del producto y mueve la clase "estado-inactivo" de
-   una etiqueta a la otra.
+------------------------------------------------------------
+ PÁGINA PRODUCTO
+------------------------------------------------------------
+Cada página producto-NN.html presenta un solo producto con:
+  - Galería de fotos destacadas: foto principal grande + 4 miniaturas.
+    Al pulsar una miniatura, la foto principal cambia (galeria.js).
+  - Descripciones: título, categoría, descripción larga.
+  - Tabla de características (dimensiones, colores, etc.).
+  - Lista de materiales.
+  - Botones de contacto (WhatsApp / volver al catálogo).
+  - Productos relacionados al final.
 
-5. VIDEO
-   imagenes/video/manualidades.mp4 es un video de 15 segundos
-   generado a partir de las slides del carrusel. Sustituyelo
-   por un video real de tus manualidades cuando lo tengas.
-   Manten el mismo nombre y formato (mp4 H.264) para no romper
-   el codigo.
+------------------------------------------------------------
+ PRODUCTOS (8, ampliables)
+------------------------------------------------------------
+01. Llaveros de chenilla
+02. Lamparitas
+03. Flores artesanales sueltas
+04. Flores artesanales con base
+05. Lamparitas con soporte
+06. Colgantes decorativos
+07. Marco de fotos decorado
+08. Porta-retratos
 
-6. REDES SOCIALES
-   Los enlaces a Facebook/Instagram/Telegram/YouTube/Snapchat
-   apuntan a la pagina principal de cada red. Cambia los href
-   por las URLs de tus cuentas reales.
+Los productos 01-05 están marcados como "Destacado" en la portada.
+
+Para añadir más productos en el futuro, ver la sección
+"Cómo añadir más productos" en llms.txt.
 
 ------------------------------------------------------------
  COMPATIBILIDAD
 ------------------------------------------------------------
 - Navegador objetivo: Firefox 115 sobre Windows 7.
-- Movil objetivo: Samsung con Android 8.
-- Todo el HTML/CSS/JS usa sintaxis compatible con esos navegadores
-  (no se usan :has() ni otras funciones muy recientes).
-- Todo el sitio funciona offline una vez que el service worker
-  cachea los archivos (solo la primera visita necesita internet).
+- Móvil objetivo: Samsung con Android 8.
+- Todo el HTML/CSS/JS usa sintaxis compatible con esos navegadores.
+- El sitio funciona offline una vez cacheado por el service worker.
 
 ------------------------------------------------------------
- ZONA HORARIA DE LA FECHA
+ ZONA HORARIA DEL RELOJ
 ------------------------------------------------------------
-La maqueta pedia mostrar la hora de Caracas (Venezuela) porque
-Cuba no ajusto el reloj este ano y todos los relojes locales
-estan 1 hora atrasados. El reloj del sitio usa Intl.DateTimeFormat
-con timeZone America/Caracas y NO necesita internet: lo calcula
-el propio navegador a partir de la hora del sistema.
+El reloj de la cabecera muestra la hora de Caracas (Venezuela)
+usando Intl.DateTimeFormat con timeZone America/Caracas.
+No necesita internet: lo calcula el navegador.
 
 ------------------------------------------------------------
- PUBLICARLO EN GITHUB PAGES
+ PUBLICACIÓN
 ------------------------------------------------------------
-1. Crea un repositorio en GitHub (ej. rizarte).
-2. Sube TODO el contenido de la carpeta RizArte/ a la raiz
-   del repositorio (no la carpeta RizArte entera, sino su
-   CONTENIDO: index.html, css/, js/, etc.).
-3. En Settings > Pages, elige la rama "main" y carpeta "/root".
-4. En unos minutos tendras una URL tipo:
-   https://tu-usuario.github.io/rizarte/
+URL: https://sosasoftcuba.github.io/fuzzy
 
-Para que el service worker funcione en GitHub Pages, recuerda
-servirlo desde la raiz (asi esta configurado por defecto).
-
-------------------------------------------------------------
- SI ALGO NO SE VE BIEN
-------------------------------------------------------------
-- Si las imagenes con tilde (imágenes/) no cargan en Windows,
-  renombra la carpeta a "imagenes" (sin tilde) y reemplaza
-  "imágenes/" por "imagenes/" en todos los HTML y CSS.
-
-- Si el reloj muestra "Cargando fecha..." para siempre, es que
-  el navegador no soporta Intl.DateTimeFormat. Esto solo pasa
-  en navegadores muy viejos (antes de 2018). Firefox 115 lo
-  soporta sin problemas.
-
-- Si el video no se ve, prueba abrir el sitio con un servidor
-  local (opcion B de arriba); algunos navegadores bloquean
-  video con file:// en local.
+Sube el contenido de fuzzy/ a tu repositorio de GitHub Pages.
+Soporte técnico: Grupo Sosa·Soft·Cuba.
 
 Cualquier ajuste que necesites, dime.
-
-Suerte con la clase!

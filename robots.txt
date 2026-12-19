@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sosasoftcuba.github.io/rizarte/sitemap.xml
+Sitemap: https://sosasoftcuba.github.io/fuzzy/sitemap.xml
