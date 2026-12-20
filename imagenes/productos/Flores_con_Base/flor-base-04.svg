@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450">
+<rect width="600" height="450" rx="16" fill="#E2F4F8"/>
+
+<g transform="translate(300,160)"><circle cx="40.0" cy="0.0" r="25" fill="#6FC0D8"/><circle cx="20.0" cy="34.6" r="25" fill="#6FC0D8"/><circle cx="-20.0" cy="34.6" r="25" fill="#6FC0D8"/><circle cx="-40.0" cy="0.0" r="25" fill="#6FC0D8"/><circle cx="-20.0" cy="-34.6" r="25" fill="#6FC0D8"/><circle cx="20.0" cy="-34.6" r="25" fill="#6FC0D8"/><circle cx="0" cy="0" r="18" fill="#FFE08A"/></g>
+<path d="M230 270 L370 270 L350 370 L250 370 Z" fill="#A8D8B9"/>
+<ellipse cx="300" cy="270" rx="75" ry="14" fill="#A8D8B9" opacity="0.8"/>
+<line x1="300" y1="210" x2="300" y2="270" stroke="#A8D8B9" stroke-width="5"/>
+
+<rect x="0" y="398" width="600" height="52" fill="#F5F9FC" opacity="0.92" rx="0"/>
+<text x="300" y="432" font-family="Quicksand, Arial, sans-serif" font-size="20" font-weight="700" fill="#2C3E50" text-anchor="middle">Flores con base</text>
+</svg>
